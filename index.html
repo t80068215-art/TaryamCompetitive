@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taryam Competitions Hub</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #5b6475;
+        --sky: #dbeafe;
+        --navy: #123a63;
+        --navy-deep: #0b2744;
+        --orange: #ea580c;
+        --mist: #f6f8fc;
+        --card: rgba(255, 255, 255, 0.84);
+        --line: rgba(18, 58, 99, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(125, 211, 252, 0.25), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 30%),
+          linear-gradient(180deg, #eef6ff 0%, #f7fbff 40%, #f8fafc 100%);
+      }
+
+      .title-font {
+        font-family: "Fraunces", Georgia, serif;
+      }
+
+      .glass {
+        background: var(--card);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--line);
+        box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.2), transparent 22%),
+          radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 25%),
+          linear-gradient(135deg, #081a33 0%, #123a63 48%, #1d4ed8 100%);
+      }
+
+      .surface {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(243, 248, 255, 0.88));
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+      }
+
+      .nav-pill.active {
+        background: linear-gradient(135deg, #123a63, #1d4ed8);
+        color: #fff;
+        box-shadow: 0 16px 30px rgba(29, 78, 216, 0.24);
+      }
+
+      .view-section {
+        display: none;
+      }
+
+      .view-section.active {
+        display: block;
+        animation: rise 220ms ease;
+      }
+
+      .modal-shell {
+        display: none;
+      }
+
+      .modal-shell.open {
+        display: flex;
+      }
+
+      .card-hover {
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      }
+
+      .card-hover:hover,
+      .card-hover:focus-within {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 34px rgba(37, 99, 235, 0.12);
+        border-color: rgba(59, 130, 246, 0.26);
+      }
+
+      .chip.active {
+        background: #123a63;
+        color: #fff;
+      }
+
+      .scrollless::-webkit-scrollbar {
+        display: none;
+      }
+
+      .scrollless {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .layout-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <div id="loginScreen" class="min-h-screen px-4 py-10">
+      <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <section class="hero overflow-hidden rounded-[32px] p-8 text-white shadow-[0_28px_70px_rgba(8,26,51,0.25)] lg:p-12">
+          <div class="max-w-xl">
+            <p class="mb-4 inline-flex rounded-full bg-white/12 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-sky-100">Taryam American Private School</p>
+            <h1 class="title-font text-4xl font-bold leading-tight lg:text-6xl">Competitions that feel organized, clear, and exciting.</h1>
+            <p class="mt-6 text-base leading-8 text-blue-100 lg:text-lg">A polished student hub for events, signups, rankings, and teacher communication. Static-site friendly, fast to load, and easy to publish on GitHub Pages.</p>
+          </div>
+          <div class="mt-10 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-3xl bg-white/10 p-5 backdrop-blur">
+              <p class="text-3xl font-extrabold">12</p>
+              <p class="mt-1 text-sm text-blue-100">Upcoming events</p>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5 backdrop-blur">
+              <p class="text-3xl font-extrabold">248</p>
+              <p class="mt-1 text-sm text-blue-100">Student points</p>
+            </div>
+            <div class="rounded-3xl bg-white/10 p-5 backdrop-blur">
+              <p class="text-3xl font-extrabold">5</p>
+              <p class="mt-1 text-sm text-blue-100">Achievement badges</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass rounded-[32px] p-6 lg:p-8">
+          <div class="mb-8 flex items-center gap-4">
+            <img src="https://i.postimg.cc/J44PBzG6/change-the-logo-to-match-a-an-app-called-Taryam-Competitive-KEEP-the-kids-in-the-logo-and-blue-su.jpg" alt="Taryam logo" class="h-16 w-16 rounded-2xl object-cover shadow-lg">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Student access</p>
+              <h2 class="title-font text-3xl font-bold text-slate-900">Sign in</h2>
+            </div>
+          </div>
+
+          <form id="loginForm" class="space-y-5">
+            <div>
+              <label for="studentName" class="mb-2 block text-sm font-semibold text-slate-700">Student name</label>
+              <input id="studentName" type="text" value="Aisha Rahman" required class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div>
+              <label for="studentGrade" class="mb-2 block text-sm font-semibold text-slate-700">Grade and class</label>
+              <input id="studentGrade" type="text" value="Grade 10 · Class 10A" required class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div>
+              <label for="studentId" class="mb-2 block text-sm font-semibold text-slate-700">Student ID</label>
+              <input id="studentId" type="text" value="240187" required class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div>
+              <label for="studentPassword" class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+              <input id="studentPassword" type="password" placeholder="Enter any password for demo login" required class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+            </div>
+
+            <div class="rounded-2xl bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-900">
+              This demo uses your browser only. Login state is stored in <code>localStorage</code>, so it works on GitHub Pages without a backend.
+            </div>
+
+            <button type="submit" class="w-full rounded-2xl bg-[var(--navy)] px-6 py-4 text-base font-bold text-white transition hover:bg-[var(--navy-deep)]">Enter Competitions Hub</button>
+            <p id="loginError" class="hidden rounded-2xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">Please fill in all fields to continue.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <div id="appScreen" class="hidden min-h-screen">
+      <header class="hero sticky top-0 z-40 border-b border-white/10 px-4 py-5 text-white shadow-lg lg:px-8">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="https://i.postimg.cc/J44PBzG6/change-the-logo-to-match-a-an-app-called-Taryam-Competitive-KEEP-the-kids-in-the-logo-and-blue-su.jpg" alt="Taryam logo" class="h-14 w-14 rounded-2xl object-cover shadow-lg">
+            <div>
+              <p id="schoolName" class="text-xs font-bold uppercase tracking-[0.26em] text-blue-100">Taryam American Private School</p>
+              <h1 class="title-font text-3xl font-bold lg:text-4xl">Competitions Hub</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="notificationBtn" type="button" class="relative rounded-2xl bg-white/12 p-3 transition hover:bg-white/20" aria-label="Open notifications">
+              <i data-lucide="bell" class="h-5 w-5"></i>
+              <span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+            </button>
+            <button id="logoutBtn" type="button" class="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-blue-50">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="px-4 py-6 lg:px-8 lg:py-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="layout-grid grid gap-6 lg:grid-cols-[320px_1fr]">
+            <aside class="space-y-6">
+              <section class="glass rounded-[28px] p-6">
+                <div class="flex items-center gap-4">
+                  <div id="avatarInitials" class="flex h-16 w-16 items-center justify-center rounded-3xl bg-blue-100 text-xl font-extrabold text-blue-900">AR</div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Student profile</p>
+                    <h2 id="studentNameText" class="text-xl font-extrabold text-slate-900">Aisha Rahman</h2>
+                    <p id="studentMetaText" class="text-sm text-slate-600">Grade 10 · Class 10A</p>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm leading-6 text-slate-600">Track competitions, sign up before deadlines, and stay in sync with your teachers from one clean dashboard.</p>
+              </section>
+
+              <section class="surface rounded-[28px] p-4">
+                <p class="px-2 pb-3 text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Navigate</p>
+                <nav class="grid gap-2">
+                  <button type="button" data-view-target="home" class="nav-pill active flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                    <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+                    Dashboard
+                  </button>
+                  <button type="button" data-view-target="competitions" class="nav-pill flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                    <i data-lucide="trophy" class="h-5 w-5"></i>
+                    Competitions
+                  </button>
+                  <button type="button" data-view-target="leaderboard" class="nav-pill flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                    <i data-lucide="medal" class="h-5 w-5"></i>
+                    Leaderboard
+                  </button>
+                  <button type="button" data-view-target="messages" class="nav-pill flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                    <i data-lucide="messages-square" class="h-5 w-5"></i>
+                    Messages
+                  </button>
+                  <button type="button" data-view-target="profile" class="nav-pill flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-sm font-bold text-slate-700 transition hover:bg-slate-100">
+                    <i data-lucide="user-circle-2" class="h-5 w-5"></i>
+                    Profile
+                  </button>
+                </nav>
+              </section>
+
+              <section class="overflow-hidden rounded-[28px] bg-slate-950 p-6 text-white shadow-[0_24px_50px_rgba(15,23,42,0.18)]">
+                <div class="mb-3 flex items-center gap-2 text-amber-300">
+                  <i data-lucide="megaphone" class="h-5 w-5"></i>
+                  <span class="text-xs font-bold uppercase tracking-[0.24em]">Teacher update</span>
+                </div>
+                <h3 class="text-lg font-extrabold">Robotics Challenge briefing</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-300">Moved to Tuesday, 1:30 PM in Lab 2. Bring your concept sketch and a short build note.</p>
+              </section>
+            </aside>
+
+            <section class="min-w-0">
+              <section id="view-home" class="view-section active space-y-6">
+                <div class="hero overflow-hidden rounded-[32px] p-6 text-white shadow-[0_28px_60px_rgba(18,58,99,0.22)] lg:p-8">
+                  <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div>
+                      <p class="inline-flex rounded-full bg-white/12 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-blue-100">This week</p>
+                      <h2 class="title-font mt-5 text-3xl font-bold lg:text-5xl">Interclass Math Sprint</h2>
+                      <p class="mt-4 max-w-2xl text-base leading-8 text-blue-100">Fast-paced academic rounds focused on logic, teamwork, and confident problem solving. Registration is still open and team lists are almost finalized.</p>
+                      <div class="mt-8 flex flex-wrap gap-3">
+                        <button type="button" data-open-detail="math" class="rounded-2xl bg-[var(--orange)] px-6 py-4 text-sm font-bold text-white transition hover:bg-orange-700">Open event</button>
+                        <button type="button" data-view-target="competitions" class="rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/20">Browse all competitions</button>
+                      </div>
+                    </div>
+                    <div class="glass rounded-[28px] p-6 text-slate-900">
+                      <p class="text-xs font-bold uppercase tracking-[0.24em] text-orange-700">Signup closes in</p>
+                      <p class="mt-3 text-4xl font-extrabold text-orange-900">02d : 14h : 21m</p>
+                      <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+                        <div class="rounded-2xl bg-white px-4 py-4">
+                          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Start date</p>
+                          <p class="mt-2 font-bold text-slate-800">May 21</p>
+                        </div>
+                        <div class="rounded-2xl bg-white px-4 py-4">
+                          <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Deadline</p>
+                          <p class="mt-2 font-bold text-orange-700">May 18</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid gap-6 lg:grid-cols-3">
+                  <article class="surface rounded-[28px] p-6">
+                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Important dates</p>
+                    <div class="mt-4 space-y-4">
+                      <div class="rounded-2xl bg-slate-50 p-4">
+                        <p class="font-bold text-slate-900">Science Fair sign-up opens</p>
+                        <p class="mt-1 text-sm text-slate-600">May 14 for Grade 8-12 innovation teams.</p>
+                      </div>
+                      <div class="rounded-2xl bg-orange-50 p-4">
+                        <p class="font-bold text-orange-900">Math Sprint deadline</p>
+                        <p class="mt-1 text-sm text-orange-800">May 18 before team lists are finalized.</p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="surface rounded-[28px] p-6">
+                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">My activity</p>
+                    <div class="mt-4 grid gap-3">
+                      <div class="rounded-2xl bg-blue-50 p-4">
+                        <p class="text-3xl font-extrabold text-blue-900">12</p>
+                        <p class="mt-1 text-sm text-blue-900">Competitions joined</p>
+                      </div>
+                      <div class="rounded-2xl bg-emerald-50 p-4">
+                        <p class="text-3xl font-extrabold text-emerald-900">248</p>
+                        <p class="mt-1 text-sm text-emerald-900">Participation points</p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="surface rounded-[28px] p-6">
+                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Quick actions</p>
+                    <div class="mt-4 grid gap-3">
+                      <button type="button" data-view-target="messages" class="rounded-2xl bg-slate-900 px-4 py-4 text-sm font-bold text-white transition hover:bg-slate-800">Ask an organizer</button>
+                      <button type="button" data-view-target="leaderboard" class="rounded-2xl bg-blue-600 px-4 py-4 text-sm font-bold text-white transition hover:bg-blue-700">View rankings</button>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section id="view-competitions" class="view-section">
+                <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Explore</p>
+                    <h2 class="title-font text-3xl font-bold text-slate-900">All competitions</h2>
+                  </div>
+                  <div class="flex gap-3">
+                    <input id="searchInput" type="search" placeholder="Search competitions..." class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 sm:w-72">
+                    <select id="categoryFilter" class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                      <option value="all">All</option>
+                      <option value="academic">Academic</option>
+                      <option value="technology">Technology</option>
+                      <option value="creative">Creative</option>
+                      <option value="sports">Sports</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="competitionList" class="grid gap-5 xl:grid-cols-2"></div>
+              </section>
+
+              <section id="view-leaderboard" class="view-section">
+                <div class="mb-6">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Standings</p>
+                  <h2 id="leaderboardTitle" class="title-font text-3xl font-bold text-slate-900">Math Sprint Leaderboard</h2>
+                </div>
+                <div class="scrollless mb-6 flex gap-3 overflow-auto pb-2">
+                  <button type="button" class="chip active whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition" data-leaderboard="math">Math Sprint</button>
+                  <button type="button" class="chip whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition" data-leaderboard="robotics">Robotics</button>
+                  <button type="button" class="chip whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition" data-leaderboard="writing">Creative</button>
+                  <button type="button" class="chip whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition" data-leaderboard="track">Track</button>
+                </div>
+                <div class="hero mb-6 rounded-[32px] p-8 text-white">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-blue-100">Top performer</p>
+                  <div class="mt-5 flex items-center gap-5">
+                    <div class="flex h-20 w-20 items-center justify-center rounded-[28px] bg-gradient-to-br from-amber-300 to-amber-400 text-2xl font-extrabold text-slate-900">1</div>
+                    <div>
+                      <h3 id="topStudent" class="text-3xl font-extrabold">Omar Khalid</h3>
+                      <p id="topScore" class="mt-1 text-blue-100">98 points · Grade 11</p>
+                    </div>
+                  </div>
+                </div>
+                <div id="leaderboardList" class="space-y-4"></div>
+              </section>
+
+              <section id="view-messages" class="view-section">
+                <div class="mb-6">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Support</p>
+                  <h2 class="title-font text-3xl font-bold text-slate-900">Messages & Q&amp;A</h2>
+                </div>
+                <div class="surface rounded-[32px] p-6">
+                  <div class="mb-6 flex items-center gap-4">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-lg font-bold text-blue-900">FA</div>
+                    <div>
+                      <p class="text-lg font-bold text-slate-900">Ms. Farah Ali</p>
+                      <p class="text-sm text-slate-500">Math Sprint Organizer</p>
+                    </div>
+                  </div>
+
+                  <div id="messageThread" class="mb-6 space-y-4">
+                    <div class="max-w-xl rounded-[24px] rounded-tl-md border border-slate-200 bg-white p-4 text-sm leading-7 text-slate-700">Good morning students. Please make sure all teams have exactly 3 members before submitting.</div>
+                    <div class="ml-auto max-w-xl rounded-[24px] rounded-tr-md bg-[var(--navy)] p-4 text-sm leading-7 text-white">Thank you, Ms. Farah. Can mixed-grade teams participate?</div>
+                    <div class="max-w-xl rounded-[24px] rounded-tl-md border border-slate-200 bg-white p-4 text-sm leading-7 text-slate-700">For this competition, teams should be from the same grade level. You can see this in the rules section.</div>
+                  </div>
+
+                  <div class="mb-6 rounded-[28px] bg-slate-950 p-5 text-white">
+                    <div class="mb-3 flex items-center gap-2 text-amber-300">
+                      <i data-lucide="pin" class="h-5 w-5"></i>
+                      <span class="text-xs font-bold uppercase tracking-[0.24em]">Pinned announcement</span>
+                    </div>
+                    <p class="text-base font-bold">Results for the Robotics Challenge will be announced on Friday at assembly.</p>
+                  </div>
+
+                  <form id="messageForm" class="space-y-3">
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                      <input id="messageInput" type="text" placeholder="Ask a question..." class="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
+                      <button type="submit" class="rounded-2xl bg-blue-700 px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-800">Send</button>
+                    </div>
+                    <p id="messageStatus" class="hidden rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">Your message was sent to the organizer.</p>
+                  </form>
+                </div>
+              </section>
+
+              <section id="view-profile" class="view-section">
+                <div class="mb-6">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Student record</p>
+                  <h2 class="title-font text-3xl font-bold text-slate-900">Student Profile</h2>
+                </div>
+                <div class="surface rounded-[32px] p-8">
+                  <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-center">
+                    <div id="profileAvatar" class="flex h-24 w-24 items-center justify-center rounded-[28px] bg-blue-100 text-3xl font-extrabold text-blue-900">AR</div>
+                    <div>
+                      <h3 id="profileName" class="text-3xl font-extrabold text-slate-900">Aisha Rahman</h3>
+                      <p id="profileMeta" class="mt-1 text-lg text-slate-500">Grade 10 · Class 10A</p>
+                      <p id="profileId" class="mt-1 text-lg text-slate-500">Student ID: 240187</p>
+                    </div>
+                  </div>
+
+                  <div class="mb-8 grid gap-4 md:grid-cols-3">
+                    <div class="rounded-2xl bg-slate-50 p-5 text-center">
+                      <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Joined</p>
+                      <p class="mt-2 text-3xl font-extrabold text-slate-900">12</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-50 p-5 text-center">
+                      <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Badges</p>
+                      <p class="mt-2 text-3xl font-extrabold text-slate-900">5</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-50 p-5 text-center">
+                      <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Points</p>
+                      <p class="mt-2 text-3xl font-extrabold text-slate-900">248</p>
+                    </div>
+                  </div>
+
+                  <div class="mb-8">
+                    <h4 class="mb-4 text-xl font-extrabold text-slate-900">Participation history</h4>
+                    <div class="space-y-4">
+                      <div class="rounded-3xl border border-slate-200 bg-white p-5">
+                        <div class="flex items-center justify-between gap-3">
+                          <div>
+                            <p class="text-lg font-bold text-slate-900">Science Fair 2024</p>
+                            <p class="text-slate-500">Team finalist</p>
+                          </div>
+                          <span class="rounded-full bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">Certificate</span>
+                        </div>
+                      </div>
+                      <div class="rounded-3xl border border-slate-200 bg-white p-5">
+                        <div class="flex items-center justify-between gap-3">
+                          <div>
+                            <p class="text-lg font-bold text-slate-900">Arabic Poetry Showcase</p>
+                            <p class="text-slate-500">Participant</p>
+                          </div>
+                          <span class="rounded-full bg-amber-50 px-4 py-2 text-xs font-bold text-amber-700">Honorable mention</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 class="mb-4 text-xl font-extrabold text-slate-900">Achievements</h4>
+                    <div class="grid gap-4 md:grid-cols-3">
+                      <div class="rounded-3xl border border-slate-200 bg-white p-6 text-center">
+                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-700"><i data-lucide="award" class="h-8 w-8"></i></div>
+                        <p class="mt-4 text-sm font-bold text-slate-700">Top 3</p>
+                      </div>
+                      <div class="rounded-3xl border border-slate-200 bg-white p-6 text-center">
+                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-700"><i data-lucide="book-open-check" class="h-8 w-8"></i></div>
+                        <p class="mt-4 text-sm font-bold text-slate-700">Academic</p>
+                      </div>
+                      <div class="rounded-3xl border border-slate-200 bg-white p-6 text-center">
+                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700"><i data-lucide="sparkles" class="h-8 w-8"></i></div>
+                        <p class="mt-4 text-sm font-bold text-slate-700">Active</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="detailModal" class="modal-shell fixed inset-0 z-50 items-center justify-center bg-slate-950/55 p-4">
+      <div class="surface max-h-[90vh] w-full max-w-2xl overflow-auto rounded-[32px]">
+        <div class="sticky top-0 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-6 py-5 backdrop-blur">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Competition details</p>
+            <h2 id="detailTitle" class="text-2xl font-extrabold text-slate-900">Interclass Math Sprint</h2>
+          </div>
+          <button id="closeDetailBtn" type="button" class="rounded-2xl bg-slate-100 p-3 transition hover:bg-slate-200" aria-label="Close details">
+            <i data-lucide="x" class="h-5 w-5 text-slate-700"></i>
+          </button>
+        </div>
+        <div class="space-y-6 p-6">
+          <div class="hero rounded-[28px] p-6 text-white">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <span id="detailCategory" class="rounded-full bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em]">Academic</span>
+              <span id="detailStatus" class="rounded-full bg-emerald-300/20 px-4 py-2 text-xs font-bold">Open</span>
+            </div>
+            <p id="detailDescription" class="text-base leading-7 text-blue-100">Fast-paced competition that rewards speed, teamwork, and accuracy.</p>
+            <div class="mt-6 rounded-2xl bg-white/12 px-5 py-4">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-100">Countdown to deadline</p>
+              <p id="detailCountdown" class="mt-2 text-3xl font-extrabold">02d : 14h : 21m</p>
+            </div>
+          </div>
+
+          <div class="rounded-[28px] bg-slate-50 p-6">
+            <h3 class="mb-4 text-lg font-extrabold uppercase tracking-[0.18em] text-slate-500">Rules &amp; requirements</h3>
+            <ul id="detailRules" class="space-y-3 text-base leading-7 text-slate-700"></ul>
+          </div>
+
+          <div class="rounded-[28px] bg-slate-50 p-6">
+            <h3 class="mb-4 text-lg font-extrabold uppercase tracking-[0.18em] text-slate-500">Prizes &amp; rewards</h3>
+            <div id="detailPrizes" class="grid gap-3"></div>
+          </div>
+
+          <div class="rounded-[28px] bg-slate-50 p-6">
+            <div class="mb-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-white p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Start date</p>
+                <p id="detailStart" class="mt-2 text-xl font-bold text-slate-800">May 21</p>
+              </div>
+              <div class="rounded-2xl bg-white p-4">
+                <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Deadline</p>
+                <p id="detailDeadline" class="mt-2 text-xl font-bold text-orange-700">May 18</p>
+              </div>
+            </div>
+            <button id="signupBtn" type="button" class="w-full rounded-2xl bg-[var(--orange)] px-6 py-4 text-base font-bold text-white transition hover:bg-orange-700">Sign Up Now</button>
+            <p id="signupNote" class="mt-4 hidden rounded-2xl bg-emerald-50 px-5 py-4 text-base font-semibold text-emerald-800">You have successfully joined this competition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="notificationsModal" class="modal-shell fixed inset-0 z-50 items-center justify-center bg-slate-950/55 p-4">
+      <div class="surface w-full max-w-lg rounded-[32px] p-6">
+        <div class="mb-6 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Inbox</p>
+            <h2 class="text-2xl font-extrabold text-slate-900">Notifications</h2>
+          </div>
+          <button id="closeNotificationsBtn" type="button" class="rounded-2xl bg-slate-100 p-3 transition hover:bg-slate-200" aria-label="Close notifications">
+            <i data-lucide="x" class="h-5 w-5 text-slate-700"></i>
+          </button>
+        </div>
+        <div class="space-y-4">
+          <div class="rounded-3xl border-l-4 border-orange-500 bg-white p-4 shadow-sm">
+            <p class="font-bold text-slate-900">Reminder: Math Sprint registration closes in 2 days.</p>
+            <p class="mt-1 text-sm text-slate-500">Submit your team before May 18.</p>
+          </div>
+          <div class="rounded-3xl border-l-4 border-blue-600 bg-white p-4 shadow-sm">
+            <p class="font-bold text-slate-900">New competition available: Track and Field Meet.</p>
+            <p class="mt-1 text-sm text-slate-500">Open for Grades 7-12.</p>
+          </div>
+          <div class="rounded-3xl border-l-4 border-emerald-500 bg-white p-4 shadow-sm">
+            <p class="font-bold text-slate-900">Results announcement scheduled for Robotics Challenge.</p>
+            <p class="mt-1 text-sm text-slate-500">Friday during morning assembly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const competitionData = {
+        math: {
+          title: "Interclass Math Sprint",
+          category: "academic",
+          categoryLabel: "Academic",
+          status: "Open",
+          description: "A team-based academic competition focused on speed, reasoning, and mathematical accuracy across multiple timed rounds.",
+          countdown: "02d : 14h : 21m",
+          start: "May 21",
+          deadline: "May 18",
+          icon: "brain",
+          rules: [
+            "Teams of 3 students from the same class.",
+            "All members must register before the deadline.",
+            "Calculators are not allowed unless a round specifically permits them."
+          ],
+          prizes: [
+            "Extra academic marks",
+            "Certificates of excellence",
+            "Recognition during school assembly"
+          ]
+        },
+        robotics: {
+          title: "Robotics Challenge",
+          category: "technology",
+          categoryLabel: "Technology",
+          status: "Ongoing",
+          description: "Students build and present a functional robot solution that completes a practical challenge using coding and design thinking.",
+          countdown: "Event in progress",
+          start: "May 10",
+          deadline: "May 8",
+          icon: "cpu",
+          rules: [
+            "Teams may include up to 4 students.",
+            "Each team must submit a working prototype and a brief explanation.",
+            "Safety rules in the lab must be followed at all times."
+          ],
+          prizes: [
+            "STEM excellence certificate",
+            "Innovation badge",
+            "Featured project display"
+          ]
+        },
+        writing: {
+          title: "Creative Writing Cup",
+          category: "creative",
+          categoryLabel: "Creative",
+          status: "Closed",
+          description: "A school-wide literary contest celebrating storytelling, poetry, and student voice through original written work.",
+          countdown: "Registration closed",
+          start: "Apr 28",
+          deadline: "Apr 20",
+          icon: "pen-square",
+          rules: [
+            "Entries must be original and written by the student.",
+            "Word count should follow the category requirements.",
+            "Late submissions are not accepted."
+          ],
+          prizes: [
+            "Publication in school magazine",
+            "Certificate of achievement",
+            "Recognition from the English department"
+          ]
+        },
+        track: {
+          title: "Track and Field Meet",
+          category: "sports",
+          categoryLabel: "Sports",
+          status: "Open",
+          description: "An athletics competition featuring relay races, sprints, endurance events, and field challenges across grade groups.",
+          countdown: "09d : 08h : 10m",
+          start: "Jun 2",
+          deadline: "May 27",
+          icon: "timer",
+          rules: [
+            "Students may enroll in a limited number of events.",
+            "Sports uniform and teacher approval are required.",
+            "Attendance at the pre-event briefing is mandatory."
+          ],
+          prizes: [
+            "Sportsmanship certificate",
+            "House points",
+            "Medals and recognition"
+          ]
+        }
+      };
+
+      const leaderboardSets = {
+        math: {
+          title: "Math Sprint Leaderboard",
+          grade: "Grade 11",
+          items: [
+            { rank: 1, initials: "OK", name: "Omar Khalid", score: "98 points" },
+            { rank: 2, initials: "AR", name: "Aisha Rahman", score: "94 points" },
+            { rank: 3, initials: "LM", name: "Lina Mohammed", score: "90 points" },
+            { rank: 4, initials: "YH", name: "Yousef Hasan", score: "88 points" }
+          ]
+        },
+        robotics: {
+          title: "Robotics Challenge Leaderboard",
+          grade: "Grade 12",
+          items: [
+            { rank: 1, initials: "SN", name: "Sara Nadeem", score: "124 points" },
+            { rank: 2, initials: "FH", name: "Faisal Hamdan", score: "119 points" },
+            { rank: 3, initials: "RK", name: "Reem Khalifa", score: "115 points" },
+            { rank: 4, initials: "MJ", name: "Mariam Jaber", score: "108 points" }
+          ]
+        },
+        writing: {
+          title: "Creative Writing Cup Leaderboard",
+          grade: "Grade 10",
+          items: [
+            { rank: 1, initials: "ZA", name: "Zainab Ahmed", score: "156 points" },
+            { rank: 2, initials: "EM", name: "Eman Mohammed", score: "148 points" },
+            { rank: 3, initials: "NK", name: "Noor Karim", score: "142 points" },
+            { rank: 4, initials: "HK", name: "Hassan Khalil", score: "135 points" }
+          ]
+        },
+        track: {
+          title: "Track and Field Leaderboard",
+          grade: "Grade 9",
+          items: [
+            { rank: 1, initials: "AB", name: "Ahmed Bilal", score: "187 points" },
+            { rank: 2, initials: "LS", name: "Layla Sultan", score: "181 points" },
+            { rank: 3, initials: "MK", name: "Mazen Karim", score: "175 points" },
+            { rank: 4, initials: "FN", name: "Fatima Noor", score: "168 points" }
+          ]
+        }
+      };
+
+      const storageKeys = {
+        session: "taryamHub.session",
+        joined: "taryamHub.joined"
+      };
+
+      let currentView = "home";
+      let currentCompetition = "math";
+      let joinedCompetitions = loadJoinedCompetitions();
+
+      function loadJoinedCompetitions() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKeys.joined)) || [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveJoinedCompetitions() {
+        localStorage.setItem(storageKeys.joined, JSON.stringify(joinedCompetitions));
+      }
+
+      function getSession() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKeys.session));
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function setSession(session) {
+        localStorage.setItem(storageKeys.session, JSON.stringify(session));
+      }
+
+      function clearSession() {
+        localStorage.removeItem(storageKeys.session);
+      }
+
+      function initialsFromName(name) {
+        return name
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(part => part[0]?.toUpperCase() || "")
+          .join("");
+      }
+
+      function applySession(session) {
+        const initials = initialsFromName(session.name || "Student");
+        document.getElementById("studentNameText").textContent = session.name;
+        document.getElementById("studentMetaText").textContent = session.grade;
+        document.getElementById("avatarInitials").textContent = initials;
+        document.getElementById("profileAvatar").textContent = initials;
+        document.getElementById("profileName").textContent = session.name;
+        document.getElementById("profileMeta").textContent = session.grade;
+        document.getElementById("profileId").textContent = `Student ID: ${session.studentId}`;
+      }
+
+      function showLogin() {
+        document.getElementById("loginScreen").classList.remove("hidden");
+        document.getElementById("appScreen").classList.add("hidden");
+        closeAllModals();
+      }
+
+      function showApp() {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("appScreen").classList.remove("hidden");
+      }
+
+      function closeAllModals() {
+        document.getElementById("detailModal").classList.remove("open");
+        document.getElementById("notificationsModal").classList.remove("open");
+      }
+
+      function switchView(viewName) {
+        currentView = viewName;
+        closeAllModals();
+
+        document.querySelectorAll(".view-section").forEach(section => {
+          section.classList.toggle("active", section.id === `view-${viewName}`);
+        });
+
+        document.querySelectorAll("[data-view-target]").forEach(button => {
+          button.classList.toggle("active", button.dataset.viewTarget === viewName);
+        });
+      }
+
+      function statusBadge(status) {
+        if (status === "Open") {
+          return "bg-emerald-50 text-emerald-700";
+        }
+        if (status === "Ongoing") {
+          return "bg-blue-50 text-blue-700";
+        }
+        return "bg-slate-100 text-slate-600";
+      }
+
+      function categoryBadge(category) {
+        const styles = {
+          academic: "bg-blue-50 text-blue-700",
+          technology: "bg-violet-50 text-violet-700",
+          creative: "bg-rose-50 text-rose-700",
+          sports: "bg-emerald-50 text-emerald-700"
+        };
+        return styles[category] || "bg-slate-100 text-slate-700";
+      }
+
+      function renderCompetitions() {
+        const searchValue = document.getElementById("searchInput").value.trim().toLowerCase();
+        const categoryValue = document.getElementById("categoryFilter").value;
+        const container = document.getElementById("competitionList");
+
+        const entries = Object.entries(competitionData).filter(([, item]) => {
+          const matchesSearch =
+            item.title.toLowerCase().includes(searchValue) ||
+            item.description.toLowerCase().includes(searchValue) ||
+            item.categoryLabel.toLowerCase().includes(searchValue);
+          const matchesCategory = categoryValue === "all" || item.category === categoryValue;
+          return matchesSearch && matchesCategory;
+        });
+
+        if (!entries.length) {
+          container.innerHTML = `
+            <div class="surface rounded-[28px] p-6">
+              <p class="text-lg font-bold text-slate-900">No competitions match this filter.</p>
+              <p class="mt-2 text-sm text-slate-500">Try a different search or switch back to all categories.</p>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        container.innerHTML = entries
+          .map(([key, item]) => {
+            const joined = joinedCompetitions.includes(key);
+            return `
+              <article class="card-hover surface rounded-[28px] p-6">
+                <div class="mb-4 flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+                      <i data-lucide="${item.icon}" class="h-5 w-5"></i>
+                    </div>
+                    <span class="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] ${categoryBadge(item.category)}">${item.categoryLabel}</span>
+                  </div>
+                  <span class="rounded-full px-3 py-1 text-xs font-bold ${statusBadge(item.status)}">${joined ? "Joined" : item.status}</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">${item.title}</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-600">${item.description}</p>
+                <div class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div class="rounded-2xl bg-slate-50 p-4">
+                    <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Start date</p>
+                    <p class="mt-2 font-bold text-slate-800">${item.start}</p>
+                  </div>
+                  <div class="rounded-2xl bg-slate-50 p-4">
+                    <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Deadline</p>
+                    <p class="mt-2 font-bold ${item.status === "Open" ? "text-orange-700" : "text-slate-700"}">${item.deadline}</p>
+                  </div>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <button type="button" data-open-detail="${key}" class="rounded-2xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800">View details</button>
+                  <button type="button" data-quick-join="${key}" class="rounded-2xl ${item.status === "Open" && !joined ? "bg-orange-100 text-orange-800 hover:bg-orange-200" : "bg-slate-100 text-slate-500"} px-5 py-3 text-sm font-bold transition" ${item.status === "Open" && !joined ? "" : "disabled"}>${joined ? "Already joined" : item.status === "Open" ? "Quick join" : "Unavailable"}</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        attachDynamicCompetitionActions();
+        lucide.createIcons();
+      }
+
+      function attachDynamicCompetitionActions() {
+        document.querySelectorAll("[data-open-detail]").forEach(button => {
+          button.addEventListener("click", () => openDetail(button.dataset.openDetail));
+        });
+
+        document.querySelectorAll("[data-quick-join]").forEach(button => {
+          button.addEventListener("click", () => joinCompetition(button.dataset.quickJoin));
+        });
+      }
+
+      function openDetail(key) {
+        const item = competitionData[key];
+        if (!item) return;
+
+        currentCompetition = key;
+        document.getElementById("detailTitle").textContent = item.title;
+        document.getElementById("detailCategory").textContent = item.categoryLabel;
+        document.getElementById("detailStatus").textContent = joinedCompetitions.includes(key) ? "Joined" : item.status;
+        document.getElementById("detailDescription").textContent = item.description;
+        document.getElementById("detailCountdown").textContent = item.countdown;
+        document.getElementById("detailStart").textContent = item.start;
+        document.getElementById("detailDeadline").textContent = item.deadline;
+
+        const rulesEl = document.getElementById("detailRules");
+        rulesEl.innerHTML = item.rules
+          .map(rule => `<li class="rounded-2xl bg-white px-4 py-3">• ${rule}</li>`)
+          .join("");
+
+        const prizeColors = [
+          "bg-amber-50 text-amber-900",
+          "bg-blue-50 text-blue-900",
+          "bg-emerald-50 text-emerald-900"
+        ];
+
+        document.getElementById("detailPrizes").innerHTML = item.prizes
+          .map((prize, index) => `<div class="rounded-2xl p-4 text-base font-semibold ${prizeColors[index % prizeColors.length]}">${prize}</div>`)
+          .join("");
+
+        syncSignupButton();
+        document.getElementById("detailModal").classList.add("open");
+        lucide.createIcons();
+      }
+
+      function syncSignupButton() {
+        const item = competitionData[currentCompetition];
+        const alreadyJoined = joinedCompetitions.includes(currentCompetition);
+        const signupBtn = document.getElementById("signupBtn");
+        const signupNote = document.getElementById("signupNote");
+        document.getElementById("detailStatus").textContent = alreadyJoined ? "Joined" : item.status;
+
+        if (alreadyJoined) {
+          signupBtn.disabled = true;
+          signupBtn.className = "w-full rounded-2xl bg-emerald-600 px-6 py-4 text-base font-bold text-white";
+          signupBtn.textContent = "Signed Up";
+          signupNote.classList.remove("hidden");
+          signupNote.textContent = "You have successfully joined this competition.";
+          return;
+        }
+
+        signupNote.classList.add("hidden");
+
+        if (item.status !== "Open") {
+          signupBtn.disabled = true;
+          signupBtn.className = "w-full rounded-2xl bg-slate-300 px-6 py-4 text-base font-bold text-slate-600";
+          signupBtn.textContent = "Signup Unavailable";
+          return;
+        }
+
+        signupBtn.disabled = false;
+        signupBtn.className = "w-full rounded-2xl bg-[var(--orange)] px-6 py-4 text-base font-bold text-white transition hover:bg-orange-700";
+        signupBtn.textContent = "Sign Up Now";
+      }
+
+      function joinCompetition(key) {
+        const item = competitionData[key];
+        if (!item || item.status !== "Open" || joinedCompetitions.includes(key)) return;
+
+        joinedCompetitions = [...joinedCompetitions, key];
+        saveJoinedCompetitions();
+        renderCompetitions();
+
+        if (currentCompetition === key) {
+          syncSignupButton();
+        }
+      }
+
+      function renderLeaderboard(key) {
+        const set = leaderboardSets[key];
+        if (!set) return;
+
+        document.getElementById("leaderboardTitle").textContent = set.title;
+        document.getElementById("topStudent").textContent = set.items[0].name;
+        document.getElementById("topScore").textContent = `${set.items[0].score} · ${set.grade}`;
+
+        document.getElementById("leaderboardList").innerHTML = set.items
+          .map((item, index) => {
+            const rankBg =
+              index === 0
+                ? "bg-gradient-to-br from-amber-100 to-amber-200 text-amber-800"
+                : index === 1
+                  ? "bg-blue-100 text-blue-700"
+                  : index === 2
+                    ? "bg-orange-100 text-orange-700"
+                    : "bg-slate-100 text-slate-700";
+
+            return `
+              <div class="surface rounded-[28px] p-5">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-2xl ${rankBg} text-lg font-extrabold">${item.rank}</div>
+                  <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 font-bold text-blue-900">${item.initials}</div>
+                  <div class="flex-1">
+                    <p class="text-lg font-bold text-slate-900">${item.name}</p>
+                    <p class="text-slate-500">${item.score}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function handleLogin(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("studentName").value.trim();
+        const grade = document.getElementById("studentGrade").value.trim();
+        const studentId = document.getElementById("studentId").value.trim();
+        const password = document.getElementById("studentPassword").value.trim();
+        const error = document.getElementById("loginError");
+
+        if (!name || !grade || !studentId || !password) {
+          error.classList.remove("hidden");
+          return;
+        }
+
+        error.classList.add("hidden");
+        const session = { name, grade, studentId };
+        setSession(session);
+        applySession(session);
+        showApp();
+        switchView("home");
+      }
+
+      function handleLogout() {
+        clearSession();
+        showLogin();
+        document.getElementById("studentPassword").value = "";
+      }
+
+      function attachStaticEvents() {
+        document.getElementById("loginForm").addEventListener("submit", handleLogin);
+        document.getElementById("logoutBtn").addEventListener("click", handleLogout);
+
+        document.querySelectorAll("[data-view-target]").forEach(button => {
+          button.addEventListener("click", () => switchView(button.dataset.viewTarget));
+        });
+
+        document.querySelectorAll("[data-open-detail]").forEach(button => {
+          button.addEventListener("click", () => openDetail(button.dataset.openDetail));
+        });
+
+        document.getElementById("notificationBtn").addEventListener("click", () => {
+          document.getElementById("notificationsModal").classList.add("open");
+        });
+
+        document.getElementById("closeNotificationsBtn").addEventListener("click", () => {
+          document.getElementById("notificationsModal").classList.remove("open");
+        });
+
+        document.getElementById("closeDetailBtn").addEventListener("click", () => {
+          document.getElementById("detailModal").classList.remove("open");
+        });
+
+        document.getElementById("signupBtn").addEventListener("click", () => {
+          joinCompetition(currentCompetition);
+          syncSignupButton();
+        });
+
+        document.getElementById("messageForm").addEventListener("submit", event => {
+          event.preventDefault();
+          const input = document.getElementById("messageInput");
+          const value = input.value.trim();
+          if (!value) return;
+
+          const thread = document.getElementById("messageThread");
+          const bubble = document.createElement("div");
+          bubble.className = "ml-auto max-w-xl rounded-[24px] rounded-tr-md bg-[var(--navy)] p-4 text-sm leading-7 text-white";
+          bubble.textContent = value;
+          thread.appendChild(bubble);
+
+          document.getElementById("messageStatus").classList.remove("hidden");
+          input.value = "";
+        });
+
+        document.getElementById("searchInput").addEventListener("input", renderCompetitions);
+        document.getElementById("categoryFilter").addEventListener("change", renderCompetitions);
+
+        document.querySelectorAll("[data-leaderboard]").forEach(chip => {
+          chip.addEventListener("click", () => {
+            document.querySelectorAll("[data-leaderboard]").forEach(button => button.classList.remove("active"));
+            chip.classList.add("active");
+            renderLeaderboard(chip.dataset.leaderboard);
+          });
+        });
+
+        [document.getElementById("detailModal"), document.getElementById("notificationsModal")].forEach(modal => {
+          modal.addEventListener("click", event => {
+            if (event.target === modal) {
+              modal.classList.remove("open");
+            }
+          });
+        });
+
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") {
+            closeAllModals();
+          }
+        });
+      }
+
+      function initializeApp() {
+        attachStaticEvents();
+        renderCompetitions();
+        renderLeaderboard("math");
+        lucide.createIcons();
+
+        const session = getSession();
+        if (session) {
+          applySession(session);
+          showApp();
+          switchView("home");
+        } else {
+          showLogin();
+        }
+      }
+
+      initializeApp();
+    </script>
+  </body>
+</html>
